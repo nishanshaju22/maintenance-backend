@@ -1,0 +1,76 @@
+{
+  "data/raw/amg_gt_2020/2020_AMG_GT_OM.pdf": {
+    "doc_id": "mb-amg-gt-2020-om", "make": "Mercedes-AMG", "model": "GT", "year": 2020, "generation": "C190", "doc_type": "owners_manual"
+  },
+  "data/raw/mercedes_amg_other/2019_AMG_GT_OM.pdf": {
+    "doc_id": "mb-amg-gt-2019-om", "make": "Mercedes-AMG", "model": "GT", "year": 2019, "generation": "C190", "doc_type": "owners_manual"
+  },
+  "data/raw/amg_gt_black_series_2021/MY21_AMG_GT_BS_Coupe_Omanual.pdf": {
+    "doc_id": "mb-amg-gt-black-series-2021-om", "make": "Mercedes-AMG", "model": "GT Black Series", "year": 2021, "generation": "C190", "doc_type": "owners_manual"
+  },
+  "data/raw/mercedes_amg_other/2022_AMG_GT_4Door_Owners_Manual.pdf": {
+    "doc_id": "mb-amg-gt-4door-2022-om", "make": "Mercedes-AMG", "model": "GT 4-Door", "year": 2022, "generation": "X290", "doc_type": "owners_manual"
+  },
+  "data/raw/mercedes_s_class/MY21_S_AMG_OM_W222.pdf": {
+    "doc_id": "mb-s-class-amg-2021-supplement", "make": "Mercedes-AMG", "model": "S-Class", "year": 2021, "generation": "W222", "doc_type": "supplement"
+  },
+  "data/raw/mercedes_s_class/MY24_AMG_S-Class_Owners_Manual_W223.pdf": {
+    "doc_id": "mb-s-class-amg-2024-supplement", "make": "Mercedes-AMG", "model": "S-Class", "year": 2024, "generation": "W223", "doc_type": "supplement"
+  },
+  "data/raw/aston_martin/Vanquish_13MY/13MY_Vanquish_English_Owner_Guide.pdf": {
+    "doc_id": "am-vanquish-2013-og", "make": "Aston Martin", "model": "Vanquish", "year": 2013, "generation": "2012-2018", "doc_type": "owners_manual"
+  },
+  "data/raw/aston_martin/Vanquish_17MY/17MY_Vanquish_English_Owner_Guide.pdf": {
+    "doc_id": "am-vanquish-2017-og", "make": "Aston Martin", "model": "Vanquish", "year": 2017, "generation": "2012-2018", "doc_type": "owners_manual"
+  },
+  "data/raw/aston_martin/Vanquish_25MY/25MY_Vanquish_English_Owner_Guide.pdf": {
+    "doc_id": "am-vanquish-2025-og", "make": "Aston Martin", "model": "Vanquish", "year": 2025, "generation": "2024-on", "doc_type": "owners_manual"
+  },
+  "data/raw/aston_martin/V8Vantage_07MY/07MY_V8_Vantage_English_Owner_Guide.pdf": {
+    "doc_id": "am-v8-vantage-2007-og", "make": "Aston Martin", "model": "V8 Vantage", "year": 2007, "generation": "2005-2018", "doc_type": "owners_manual"
+  },
+  "data/raw/aston_martin/V8Vantage_17MY/17MY_V8_Vantage_English_Owner_Guide.pdf": {
+    "doc_id": "am-v8-vantage-2017-og", "make": "Aston Martin", "model": "V8 Vantage", "year": 2017, "generation": "2005-2018", "doc_type": "owners_manual"
+  },
+  "data/raw/aston_martin/Vantage_19MY/19MY_Vantage_English_Owner_Guide.pdf": {
+    "doc_id": "am-vantage-2019-og", "make": "Aston Martin", "model": "Vantage", "year": 2019, "generation": "2018-on", "doc_type": "owners_manual"
+  },
+  "data/raw/aston_martin/Vantage_25MY/25MY_Vantage_English_Owner_Guide.pdf": {
+    "doc_id": "am-vantage-2025-og", "make": "Aston Martin", "model": "Vantage", "year": 2025, "generation": "2018-on", "doc_type": "owners_manual"
+  },
+
+  "data/raw/genesis/2020_G80_Owners_Manual_gen1.pdf": {
+    "doc_id": "genesis-g80-2020-om", "make": "Genesis", "model": "G80", "year": 2020, "generation": "gen1", "doc_type": "owners_manual"
+  },
+  "data/raw/genesis/2024_G80_Owners_Manual_gen2.pdf": {
+    "doc_id": "genesis-g80-2024-om", "make": "Genesis", "model": "G80", "year": 2024, "generation": "gen2", "doc_type": "owners_manual"
+  },
+  "data/raw/genesis/2021_G80_Quick_Reference_Guide_gen2.pdf": {
+    "doc_id": "genesis-g80-2021-qrg", "make": "Genesis", "model": "G80", "year": 2021, "generation": "gen2", "doc_type": "quick_start"
+  },
+  "data/raw/genesis/2019_G90_Owners_Manual.pdf": {
+    "doc_id": "genesis-g90-2019-om", "make": "Genesis", "model": "G90", "year": 2019, "generation": "gen1", "doc_type": "owners_manual"
+  },
+
+  "data/raw/porsche_911_qsg/Porsche_MY18_911_QSG_991.2.pdf": {
+    "doc_id": "porsche-911-2018-qsg", "make": "Porsche", "model": "911", "year": 2018, "generation": "991.2", "doc_type": "quick_start"
+  },
+  "data/raw/porsche_911_qsg/Porsche_MY19_911_QSG_991.2.pdf": {
+    "doc_id": "porsche-911-2019-qsg", "make": "Porsche", "model": "911", "year": 2019, "generation": "991.2", "doc_type": "quick_start"
+  },
+  "data/raw/porsche_911_qsg/Porsche_MY21_911_QSG_992.pdf": {
+    "doc_id": "porsche-911-2021-qsg", "make": "Porsche", "model": "911", "year": 2021, "generation": "992", "doc_type": "quick_start"
+  },
+  "data/raw/porsche_911_qsg/Porsche_MY24_911_QSG_992.1.pdf": {
+    "doc_id": "porsche-911-2024-qsg", "make": "Porsche", "model": "911", "year": 2024, "generation": "992.1", "doc_type": "quick_start"
+  },
+  "data/raw/porsche_911_qsg/MY26_QSG_911_992.2.pdf": {
+    "doc_id": "porsche-911-2026-qsg", "make": "Porsche", "model": "911", "year": 2026, "generation": "992.2", "doc_type": "quick_start"
+  },
+  "data/raw/other/porsche_qsg/Porsche_MY25_911turbo_GT3RS_QSG.pdf": {
+    "doc_id": "porsche-911-turbo-gt3rs-2025-qsg", "make": "Porsche", "model": "911 Turbo / GT3 RS", "year": 2025, "generation": "992.x", "doc_type": "quick_start"
+  },
+  "data/raw/other/nhtsa_tsb/MC-10246383-0001.pdf": {
+    "doc_id": "porsche-911-gt3rs-991-manthey-tsb", "make": "Porsche", "model": "911 GT3 RS", "year": 2019, "generation": "991.2", "doc_type": "tsb"
+  }
+}
