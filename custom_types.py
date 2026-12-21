@@ -1,26 +1,42 @@
-import pydantic
+from pydantic import BaseModel
 
 
-class Chunk(pydantic.BaseModel):
+class Chunk(BaseModel):
     text: str
-    page: str  # string: PDF page labels can be "iv" as well as "12"
+    page: str
 
 
-class RAGChunkAndSRC(pydantic.BaseModel):
+class RAGChunkAndSRC(BaseModel):
     chunks: list[Chunk]
     source_id: str | None = None
     meta: dict = {}
 
 
-class RAGUpsertResult(pydantic.BaseModel):
+class RAGUpsertResult(BaseModel):
     ingested: int
 
 
-class RAGSearchResult(pydantic.BaseModel):
-    hits: list[dict]  # full payload (+ score) for each retrieved chunk
+class QuestionRequest(BaseModel):
+    question: str
+    top_k: int = 5
+    make: str | None = None
+    model: str | None = None
 
 
-class RAGQueryResult(pydantic.BaseModel):
+class Citation(BaseModel):
+    chunk_id: str
+    doc_id: str
+    make: str | None = None
+    model: str | None = None
+    year: int | None = None
+    page: str
+    score: float
+
+
+class AskResponse(BaseModel):
     answer: str
-    source: list[str]
-    num_contexts: int
+    citations: list[Citation]
+    cited_chunk_ids: list[str]
+    invalid_citations: list[str]
+    latency_ms: dict[str, int]
+    tokens: dict[str, int | None]
