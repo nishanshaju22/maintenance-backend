@@ -1,12 +1,10 @@
 import logging
-import uuid
 import inngest
 import inngest.fast_api
 from fastapi import FastAPI
 from custom_types import AskResponse, Citation, QuestionRequest, RAGUpsertResult
-from data_loader import embed_texts, load_and_chunk_pdf
+from ingest import ingest_pdf
 from pipeline import PipelineConfig, answer_question
-from vector_db import QdrantStorage
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -26,30 +24,8 @@ inngest_client = inngest.Inngest(
 async def rag_ingest_pdf(ctx: inngest.Context):
     def _ingest() -> RAGUpsertResult:
         d = ctx.event.data
-        source_id = d["source_id"]
-        meta = d.get("meta", {})
-
-        chunks = load_and_chunk_pdf(d["pdf_path"])
-        vecs = embed_texts([c.text for c in chunks])
-        if len(vecs) != len(chunks):
-            raise RuntimeError(f"Embedding count mismatch: {len(chunks)} chunks, {len(vecs)} vectors")
-
-        ids = [str(uuid.uuid5(uuid.NAMESPACE_URL, f"{source_id}:{i}"))
-               for i in range(len(chunks))]
-        payloads = [{
-            **meta,
-            "doc_id": source_id,
-            "chunk_id": f"{source_id}:{i:05d}",
-            "chunk_index": i,
-            "page": c.page,
-            "text": c.text,
-        } for i, c in enumerate(chunks)]
-
-        store = QdrantStorage()
-        for s in range(0, len(ids), 256):
-            store.upsert(ids[s:s+256], vecs[s:s+256], payloads[s:s+256])
-
-        return RAGUpsertResult(ingested=len(chunks))
+        n = ingest_pdf(d["pdf_path"], d["source_id"], d.get("meta", {}))
+        return RAGUpsertResult(ingested=n)
 
     ingested = await ctx.step.run("ingest-pdf", _ingest, output_type=RAGUpsertResult)
     return ingested.model_dump()
@@ -65,15 +41,14 @@ def health():
 
 @app.post("/ask", response_model=AskResponse)
 def ask(payload: QuestionRequest):
-    result = answer_question(
-        payload.question,
-        PipelineConfig(top_k=payload.top_k),
-        make=payload.make,
-        model=payload.model,
-    )
-    
+    vehicle = None
+    if payload.make or payload.model or payload.year:
+        vehicle = {"make": payload.make, "model": payload.model, "year": payload.year}
+    result = answer_question(payload.question, PipelineConfig(top_k=payload.top_k), vehicle=vehicle)
     return AskResponse(
         answer=result["answer"],
+        vehicle=result["vehicle"],
+        notice=result["notice"],
         citations=[Citation(**{k: h.get(k) for k in Citation.model_fields}) for h in result["hits"]],
         cited_chunk_ids=result["cited_chunk_ids"],
         invalid_citations=result["invalid_citations"],
