@@ -3,7 +3,7 @@ import textwrap
 import time
 import ollama
 from functools import cache
-from data_loader import embed_texts
+from data_loader import embed_hybrid
 from vector_db import QdrantStorage
 from dataclasses import asdict, dataclass
 from vehicle import RerankWeights, parse_vehicle, rerank, year_notice
@@ -13,13 +13,14 @@ PROMPT_VERSION = "v3"
 @dataclass(frozen=True)
 class PipelineConfig:
     llm_model: str = "qwen3:8b"
-    top_k: int = 5
+    top_k: int = 10
     temperature: float = 0.2
     num_ctx: int = 8192
     num_predict: int = 1024
     prompt_version: str = PROMPT_VERSION
     rerank: bool = True          # prefer manuals matching the vehicle named in the question
     pool_k: int = 20             # candidates per search before reranking
+    sparse_weight: float = 0.0   # keyword (BGE-M3 sparse) blend; 0 = dense only (0.1-0.3 did not beat it)
     same_model_only: bool = True # drop other models' chunks when the asked model has any hit
 
 
@@ -44,20 +45,22 @@ def get_store() -> QdrantStorage:
     return QdrantStorage()
 
 
-def retrieve(question: str, top_k: int = 5, vehicle: dict | None = None,
+def retrieve(question: str, top_k: int = 10, vehicle: dict | None = None,
              rerank_on: bool = True, pool_k: int = 20,
-             same_model_only: bool = True) -> list[dict]:
+             same_model_only: bool = True, sparse_weight: float = 0.0) -> list[dict]:
     """Dense search; if the vehicle is known, also search that vehicle's manuals
     and rerank so the closest make/model/year wins."""
-    query_vec = embed_texts([question])[0]
+    dense, sparse = embed_hybrid([question])
+    query_vec, sq = dense[0], sparse[0]
     store = get_store()
+    kw = {"sparse_query": sq, "sparse_weight": sparse_weight}
     vehicle = vehicle if vehicle is not None else parse_vehicle(question)
     if not (rerank_on and (vehicle.get("make") or vehicle.get("model"))):
-        return store.search(query_vec, top_k)
+        return store.search(query_vec, top_k, **kw)
 
-    pool = store.search(query_vec, pool_k)
+    pool = store.search(query_vec, pool_k, **kw)
     if vehicle.get("model"):
-        pool += store.search(query_vec, pool_k, make=vehicle["make"], model=vehicle["model"])
+        pool += store.search(query_vec, pool_k, make=vehicle["make"], model=vehicle["model"], **kw)
     unique = list({h["chunk_id"]: h for h in pool}.values())
     ranked = rerank(unique, vehicle, RerankWeights(pool_k=pool_k))
     if same_model_only and vehicle.get("model"):
@@ -119,7 +122,8 @@ def answer_question(question: str, cfg: PipelineConfig = PipelineConfig(),
     the chat will pass the selected car's profile here."""
     t0 = time.perf_counter()
     vehicle = vehicle if vehicle is not None else parse_vehicle(question)
-    hits = retrieve(question, cfg.top_k, vehicle, cfg.rerank, cfg.pool_k, cfg.same_model_only)
+    hits = retrieve(question, cfg.top_k, vehicle, cfg.rerank, cfg.pool_k, cfg.same_model_only,
+                    cfg.sparse_weight)
     notice = year_notice(vehicle, hits)
     t1 = time.perf_counter()
 

@@ -1,3 +1,4 @@
+import os
 import pymupdf
 from llama_index.core.node_parser import SentenceSplitter
 from FlagEmbedding import BGEM3FlagModel
@@ -8,7 +9,9 @@ model = BGEM3FlagModel(
     use_fp16=False
 )
 
-splitter = SentenceSplitter(chunk_size=1000, chunk_overlap=200)
+CHUNK_SIZE = 1000
+CHUNK_OVERLAP = CHUNK_SIZE // 5
+splitter = SentenceSplitter(chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP)
 
 def _read_pages(path: str) -> list[tuple[str, str]]:
     with pymupdf.open(path) as pdf:
@@ -25,24 +28,25 @@ def load_and_chunk_pdf(path: str) -> list[Chunk]:
     return chunks
 
 
-def embed_texts(texts: list[str]) -> list[list[float]]:
+def embed_hybrid(texts: list[str]) -> tuple[list[list[float]], list[tuple[list[int], list[float]]]]:
+    """BGE-M3 dense vectors plus sparse (lexical) weights from the same forward pass.
+    Sparse is returned as (token_ids, weights) pairs ready for a Qdrant sparse vector."""
     if not texts:
-        return []
+        return [], []
 
     batch_size = 8
-    all_embeddings = []
+    dense: list[list[float]] = []
+    sparse: list[tuple[list[int], list[float]]] = []
 
     for i in range(0, len(texts), batch_size):
         batch = texts[i:i + batch_size]
+        out = model.encode(batch, batch_size=batch_size, max_length=8192,
+                           return_dense=True, return_sparse=True, return_colbert_vecs=False)
+        dense.extend(out["dense_vecs"].tolist())
+        for w in out["lexical_weights"]:
+            sparse.append(([int(t) for t in w], [float(v) for v in w.values()]))
+    return dense, sparse
 
-        response = model.encode(
-            batch,
-            batch_size=batch_size,
-            max_length=8192
-        )
 
-        embeddings = response["dense_vecs"]
-
-        all_embeddings.extend(embeddings.tolist())
-
-    return all_embeddings
+def embed_texts(texts: list[str]) -> list[list[float]]:
+    return embed_hybrid(texts)[0]

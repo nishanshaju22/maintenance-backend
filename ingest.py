@@ -1,13 +1,13 @@
 import uuid
 
-from data_loader import embed_texts, load_and_chunk_pdf
+from data_loader import embed_hybrid, load_and_chunk_pdf
 from vector_db import QdrantStorage
 
 
 def ingest_pdf(pdf_path: str, source_id: str, meta: dict | None = None) -> int:
     meta = meta or {}
     chunks = load_and_chunk_pdf(pdf_path)
-    vecs = embed_texts([c.text for c in chunks])
+    vecs, sparse = embed_hybrid([c.text for c in chunks])
     if len(vecs) != len(chunks):
         raise RuntimeError(f"Embedding count mismatch: {len(chunks)} chunks, {len(vecs)} vectors")
 
@@ -23,5 +23,5 @@ def ingest_pdf(pdf_path: str, source_id: str, meta: dict | None = None) -> int:
 
     store = QdrantStorage()
     for s in range(0, len(ids), 256):
-        store.upsert(ids[s:s + 256], vecs[s:s + 256], payloads[s:s + 256])
+        store.upsert(ids[s:s + 256], vecs[s:s + 256], payloads[s:s + 256], sparse[s:s + 256])
     return len(chunks)

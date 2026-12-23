@@ -18,7 +18,7 @@ class RAGUpsertResult(BaseModel):
 
 class QuestionRequest(BaseModel):
     question: str
-    top_k: int = 5
+    top_k: int = 10
     # Optional: the car the user is asking about. If omitted it is read from the question.
     make: str | None = None
     model: str | None = None
