@@ -19,10 +19,15 @@ class RAGUpsertResult(BaseModel):
 class QuestionRequest(BaseModel):
     question: str
     top_k: int = 10
-    # Optional: the car the user is asking about. If omitted it is read from the question.
     make: str | None = None
     model: str | None = None
     year: int | None = None
+
+
+class Vehicle(BaseModel):
+    make: str
+    model: str
+    year: int
 
 
 class Citation(BaseModel):
@@ -39,7 +44,7 @@ class Citation(BaseModel):
 class AskResponse(BaseModel):
     answer: str
     vehicle: dict
-    notice: dict | None = None         # shown to the user when the manual year/vehicle differs
+    notice: dict | None = None
     citations: list[Citation]
     cited_chunk_ids: list[str]
     invalid_citations: list[str]

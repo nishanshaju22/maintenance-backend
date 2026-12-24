@@ -11,6 +11,7 @@ dependencies = [
     "llama-index-core>=0.14.26",
     "llama-index-readers-file>=0.8.0",
     "ollama>=0.6.5",
+    "psycopg[binary,pool]>=3.3.11",
     "pymupdf>=1.28.2",
     "python-dotenv>=1.2.4",
     "qdrant-client>=1.20.1",

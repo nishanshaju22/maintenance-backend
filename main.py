@@ -1,11 +1,14 @@
 import logging
+from contextlib import asynccontextmanager
 import inngest
 import inngest.fast_api
 from fastapi import FastAPI
+from routers.cars import router as cars_route
 from custom_types import AskResponse, Citation, QuestionRequest, RAGUpsertResult
 from ingest import ingest_pdf
 from pipeline import PipelineConfig, answer_question
 from dotenv import load_dotenv
+from db import close_pool, open_pool
 
 load_dotenv()
 
@@ -30,7 +33,15 @@ async def rag_ingest_pdf(ctx: inngest.Context):
     ingested = await ctx.step.run("ingest-pdf", _ingest, output_type=RAGUpsertResult)
     return ingested.model_dump()
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    open_pool()      
+    yield
+    close_pool()
+
+
+app = FastAPI(lifespan=lifespan)
+app.include_router(cars_route, prefix="/cars", tags=["cars"])
 
 inngest.fast_api.serve(app, inngest_client, [rag_ingest_pdf])
 
@@ -55,3 +66,4 @@ def ask(payload: QuestionRequest):
         latency_ms=result["latency_ms"],
         tokens=result["tokens"],
     )
+
