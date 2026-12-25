@@ -3,10 +3,10 @@ import textwrap
 import time
 import ollama
 from functools import cache
-from data_loader import embed_hybrid
-from vector_db import QdrantStorage
+from rag.data_loader import embed_hybrid
+from rag.vector_db import QdrantStorage
 from dataclasses import asdict, dataclass
-from vehicle import RerankWeights, parse_vehicle, rerank, year_notice
+from rag.vehicle import RerankWeights, parse_vehicle, rerank, year_notice
 
 PROMPT_VERSION = "v3"
 

@@ -1,7 +1,7 @@
 import uuid
 
-from data_loader import embed_hybrid, load_and_chunk_pdf
-from vector_db import QdrantStorage
+from rag.data_loader import embed_hybrid, load_and_chunk_pdf
+from rag.vector_db import QdrantStorage
 
 
 def ingest_pdf(pdf_path: str, source_id: str, meta: dict | None = None) -> int:

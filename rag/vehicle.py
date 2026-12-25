@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
-CATALOG = Path(__file__).resolve().parent / "catalog.json"
+CATALOG = Path(__file__).resolve().parent.parent / "data" / "catalog.json"
 
 # (make, model) as written in catalog.json -> phrases that mean it in a question.
 # Longest phrase wins, so "v8 vantage" is taken before "vantage".

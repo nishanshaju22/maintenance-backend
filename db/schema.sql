@@ -1,8 +1,3 @@
--- Postgres schema for the car-manual chatbot backend (target: Neon).
--- No migration tool: run this once against an empty database:
---     psql "$DATABASE_URL" -f schema.sql
--- Later changes go in as hand-written ALTER statements; keep this file as the
--- current full picture. gen_random_uuid() is built in on Postgres 13+.
 
 create table users (
   id            uuid primary key default gen_random_uuid(),

@@ -1,4 +1,5 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from typing import Literal
 
 
 class Chunk(BaseModel):
@@ -50,3 +51,22 @@ class AskResponse(BaseModel):
     invalid_citations: list[str]
     latency_ms: dict[str, int]
     tokens: dict[str, int | None]
+    
+    
+class VehicleCreate(BaseModel):
+    make: str = Field(min_length=1)
+    model: str = Field(min_length=1)
+    year: int = Field(ge=1980, le=2100)
+    trim: str | None = None
+    nickname: str | None = None
+    vin: str | None = None
+    mileage: int | None = Field(default=None, ge=0)
+    mileage_unit: Literal["km", "mi"] = "km"
+    
+    
+class VehicleUpdate(BaseModel):
+    trim: str | None = None
+    nickname: str | None = None
+    vin: str | None = None
+    mileage: int | None = Field(default=None, ge=0)
+    mileage_unit: Literal["km", "mi"] | None = None

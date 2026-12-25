@@ -2,7 +2,6 @@ import os
 import pymupdf
 from llama_index.core.node_parser import SentenceSplitter
 from FlagEmbedding import BGEM3FlagModel
-from custom_types import Chunk
 
 model = BGEM3FlagModel(
     "BAAI/bge-m3",

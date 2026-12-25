@@ -3,12 +3,12 @@ from contextlib import asynccontextmanager
 import inngest
 import inngest.fast_api
 from fastapi import FastAPI
-from routers.cars import router as cars_route
-from custom_types import AskResponse, Citation, QuestionRequest, RAGUpsertResult
-from ingest import ingest_pdf
-from pipeline import PipelineConfig, answer_question
+from app.routers.cars import router as cars_route
+from app.schemas import AskResponse, Citation, QuestionRequest, RAGUpsertResult
+from rag.ingest import ingest_pdf
+from rag.pipeline import PipelineConfig, answer_question
 from dotenv import load_dotenv
-from db import close_pool, open_pool
+from app.db import close_pool, open_pool
 
 load_dotenv()
 

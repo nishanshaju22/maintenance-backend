@@ -1,6 +1,6 @@
 """Send one rag/ingest_pdf event per entry in catalog.json.
 
-Usage:  uv run python ingest_all.py [--direct] [doc_id ...]
+Usage:  uv run python scripts/ingest_all.py [--direct] [doc_id ...]
 With no doc_ids every catalog entry is used. By default events go to Inngest
 (handled by the running server); --direct ingests in this process instead,
 one manual at a time, with no server needed.
@@ -11,10 +11,11 @@ from pathlib import Path
 
 import inngest
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 client = inngest.Inngest(app_id="rag_app", is_production=False)
-catalog = json.loads((ROOT / "catalog.json").read_text())
+catalog = json.loads((ROOT / "data" / "catalog.json").read_text())
 
 direct = "--direct" in sys.argv
 wanted = {a for a in sys.argv[1:] if not a.startswith("--")}
@@ -38,7 +39,7 @@ if not events:
 
 if direct:
     import time
-    from ingest import ingest_pdf
+    from rag.ingest import ingest_pdf
     total = 0
     for n, (pdf, meta) in enumerate(jobs, 1):
         t = time.time()
