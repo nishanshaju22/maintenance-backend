@@ -70,3 +70,13 @@ class VehicleUpdate(BaseModel):
     vin: str | None = None
     mileage: int | None = Field(default=None, ge=0)
     mileage_unit: Literal["km", "mi"] | None = None
+
+class DetectRequest(BaseModel):
+    question: str
+
+
+class DetectResponse(BaseModel):
+    make: str | None = None
+    model: str | None = None
+    year: int | None = None
+    found: bool   # true if a make or model was named

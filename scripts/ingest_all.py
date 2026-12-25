@@ -14,7 +14,7 @@ import inngest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-client = inngest.Inngest(app_id="rag_app", is_production=False)
+client = inngest.Inngest(app_id="pitwall_backend", is_production=False)
 catalog = json.loads((ROOT / "data" / "catalog.json").read_text())
 
 direct = "--direct" in sys.argv

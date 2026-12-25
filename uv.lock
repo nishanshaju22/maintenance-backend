@@ -1473,6 +1473,41 @@ wheels = [
 ]
 
 [[package]]
+name = "pitwall-backend"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "fastapi" },
+    { name = "flagembedding" },
+    { name = "inngest" },
+    { name = "llama-index-core" },
+    { name = "llama-index-readers-file" },
+    { name = "ollama" },
+    { name = "psycopg", extra = ["binary", "pool"] },
+    { name = "pymupdf" },
+    { name = "python-dotenv" },
+    { name = "qdrant-client" },
+    { name = "streamlit" },
+    { name = "uvicorn" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fastapi", specifier = ">=0.168.1" },
+    { name = "flagembedding", specifier = ">=1.4.2" },
+    { name = "inngest", specifier = ">=0.5.20" },
+    { name = "llama-index-core", specifier = ">=0.14.26" },
+    { name = "llama-index-readers-file", specifier = ">=0.8.0" },
+    { name = "ollama", specifier = ">=0.6.5" },
+    { name = "psycopg", extras = ["binary", "pool"], specifier = ">=3.3.11" },
+    { name = "pymupdf", specifier = ">=1.28.2" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "qdrant-client", specifier = ">=1.20.1" },
+    { name = "streamlit", specifier = ">=1.68.0" },
+    { name = "uvicorn", specifier = ">=0.58.0" },
+]
+
+[[package]]
 name = "platformdirs"
 version = "4.15.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1821,41 +1856,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/d6/fe/b22f10b815c72765b146885ca669810ba093c8a9dff2affd7b45a59e1cd8/qdrant_client-1.20.1.tar.gz", hash = "sha256:086bdc16b0421e79ed947bce905359e75730ef3c6cff13c92adbbf0bb7bbf445", size = 417960, upload-time = "2026-12-11T11:13:23.714Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/ed/c2/ed3a97ea0fd01191cd37713d2ce0e3ba1b530c392fc250f590b69bc1e6fc/qdrant_client-1.20.1-py3-none-any.whl", hash = "sha256:23f0fd869d8a489d5b991aa4bb78d38c43daf6c1175a67a817b9f94422fd4fe4", size = 472031, upload-time = "2026-12-11T11:13:21.975Z" },
-]
-
-[[package]]
-name = "rag-evals"
-version = "0.1.0"
-source = { virtual = "." }
-dependencies = [
-    { name = "fastapi" },
-    { name = "flagembedding" },
-    { name = "inngest" },
-    { name = "llama-index-core" },
-    { name = "llama-index-readers-file" },
-    { name = "ollama" },
-    { name = "psycopg", extra = ["binary", "pool"] },
-    { name = "pymupdf" },
-    { name = "python-dotenv" },
-    { name = "qdrant-client" },
-    { name = "streamlit" },
-    { name = "uvicorn" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "fastapi", specifier = ">=0.168.1" },
-    { name = "flagembedding", specifier = ">=1.4.2" },
-    { name = "inngest", specifier = ">=0.5.20" },
-    { name = "llama-index-core", specifier = ">=0.14.26" },
-    { name = "llama-index-readers-file", specifier = ">=0.8.0" },
-    { name = "ollama", specifier = ">=0.6.5" },
-    { name = "psycopg", extras = ["binary", "pool"], specifier = ">=3.3.11" },
-    { name = "pymupdf", specifier = ">=1.28.2" },
-    { name = "python-dotenv", specifier = ">=1.2.4" },
-    { name = "qdrant-client", specifier = ">=1.20.1" },
-    { name = "streamlit", specifier = ">=1.68.0" },
-    { name = "uvicorn", specifier = ">=0.58.0" },
 ]
 
 [[package]]

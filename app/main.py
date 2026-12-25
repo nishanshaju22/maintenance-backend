@@ -3,7 +3,8 @@ from contextlib import asynccontextmanager
 import inngest
 import inngest.fast_api
 from fastapi import FastAPI
-from app.routers.cars import router as cars_route
+from app.routers.catalog import router as catalog_router
+from app.routers.vehicles import router as vehicles_router
 from app.schemas import AskResponse, Citation, QuestionRequest, RAGUpsertResult
 from rag.ingest import ingest_pdf
 from rag.pipeline import PipelineConfig, answer_question
@@ -13,7 +14,7 @@ from app.db import close_pool, open_pool
 load_dotenv()
 
 inngest_client = inngest.Inngest(
-    app_id="rag_app",
+    app_id="pitwall_backend",
     logger=logging.getLogger("uvicorn"),
     is_production=False,
     serializer=inngest.PydanticSerializer(),
@@ -40,8 +41,9 @@ async def lifespan(app: FastAPI):
     close_pool()
 
 
-app = FastAPI(lifespan=lifespan)
-app.include_router(cars_route, prefix="/cars", tags=["cars"])
+app = FastAPI(title="pitwall-backend", lifespan=lifespan)
+app.include_router(catalog_router, prefix="/catalog", tags=["catalog"])
+app.include_router(vehicles_router, prefix="/vehicles", tags=["vehicles"])
 
 inngest.fast_api.serve(app, inngest_client, [rag_ingest_pdf])
 
